@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Your 79 | Buckenham 4x4 — Ballito</title>
+  <meta name="description" content="Configure your custom Toyota Land Cruiser 79 build with Buckenham 4x4. Choose suspension, wheels, protection and more — get a live costed spec sheet instantly.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Build name input — sits just below page hero, inside builder layout */
+    .build-name-row {
+      margin-bottom: 1.6rem;
+    }
+    .build-name-input {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--text);
+      padding: .75rem 1rem;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: .04em;
+      transition: border-color .15s;
+    }
+    .build-name-input:focus {
+      border-color: var(--amber);
+      outline: none;
+    }
+    .build-name-input::placeholder {
+      color: var(--text-faint);
+    }
+    .build-name-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: .78rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: .4rem;
+    }
+
+    /* Pill tags inside option cards */
+    .opt-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .3rem;
+      margin-bottom: .5rem;
+    }
+    .opt-tag {
+      font-family: var(--font-display);
+      font-size: .62rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .18rem .5rem;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--sand-dim);
+      border: 1px solid var(--line);
+    }
+
+    /* Spec sheet print/PDF link */
+    .spec-print-link {
+      font-family: var(--font-display);
+      font-size: .82rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      text-align: center;
+      display: block;
+      padding: .3rem 0;
+      transition: color .15s;
+    }
+    .spec-print-link:hover {
+      color: var(--sand);
+    }
+
+    /* Modal spec content clone */
+    .modal-spec-inner {
+      margin-bottom: 1.2rem;
+    }
+    .modal-spec-inner .spec-brand {
+      font-family: var(--font-display);
+      font-size: .7rem;
+      letter-spacing: .26em;
+      color: var(--amber);
+    }
+    .modal-spec-inner h3 {
+      font-size: 1.35rem;
+      margin: .2rem 0 .1rem;
+    }
+    .modal-spec-inner .spec-sub {
+      font-size: .82rem;
+      color: var(--text-faint);
+      margin-bottom: .9rem;
+    }
+    .modal-spec-inner .spec-lines { border-top: 1px solid var(--line-soft); }
+    .modal-spec-inner .spec-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .45rem 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: .84rem;
+    }
+    .modal-spec-inner .sl-name { color: var(--text-dim); }
+    .modal-spec-inner .sl-name b { color: var(--text); font-weight: 600; display: block; }
+    .modal-spec-inner .sl-price { color: var(--sand); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .modal-spec-inner .spec-total {
+      margin-top: .9rem;
+      padding: .9rem 1rem;
+      background: var(--bg-2);
+      border: 1px solid var(--amber-dim);
+      border-radius: var(--radius);
+    }
+    .modal-spec-inner .st-label {
+      font-family: var(--font-display);
+      font-size: .78rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+    .modal-spec-inner .st-value {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1.1;
+    }
+    .modal-spec-inner .st-note {
+      font-size: .72rem;
+      color: var(--text-faint);
+    }
+
+    /* Page hero bg image */
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .page-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .page-hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15,15,15,.96) 0%, rgba(15,15,15,.82) 55%, rgba(15,15,15,.5) 100%);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER =========================================================== -->
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="Buckenham 4x4 home">
+      <span class="brand-mark">BUCKENHAM<b>4X4</b>
+        <small>BALLITO &middot; KZN</small>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="primary-nav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="builder.html" class="active">Build Your 79</a>
+      <a href="gallery.html">Builds</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <span class="nav-cta"><a href="builder.html" class="btn btn-primary btn-sm">Start a Build</a></span>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== PAGE HERO ======================================================== -->
+<section class="page-hero">
+  <div class="page-hero-bg">
+    <img src="assets/hero-builder.jpg" alt="Custom Toyota Land Cruiser 79 build" loading="eager">
+  </div>
+  <div class="container">
+    <span class="eyebrow">Configurator</span>
+    <h1>Build Your <em>79</em></h1>
+    <p class="lead">Design your custom Land Cruiser 79 stage-by-stage. Every choice updates your live spec sheet and estimated build cost in real time.</p>
+  </div>
+</section>
+
+<!-- ===== CONFIGURATOR ===================================================== -->
+<section class="section">
+  <div class="container container-wide">
+
+    <!-- Build name input -->
+    <div class="build-name-row">
+      <label class="build-name-label" for="build-name">Name your build</label>
+      <input
+        type="text"
+        id="build-name"
+        class="build-name-input"
+        placeholder="e.g. Theo's 79"
+        maxlength="60"
+        autocomplete="off"
+      >
+    </div>
+
+    <!-- Main configurator shell -->
+    <div class="builder">
+
+      <!-- Left: module steps + option cards -->
+      <div class="builder-main">
+        <div id="builder-steps" class="builder-steps"></div>
+        <div id="builder-modules"></div>
+      </div>
+
+      <!-- Right: sticky live spec sheet -->
+      <aside class="spec-panel" id="spec-panel">
+        <div class="spec-sheet" id="spec-sheet">
+          <!-- Populated by builder.js -->
+        </div>
+        <div class="spec-actions" id="spec-actions">
+          <!-- Populated by builder.js -->
+        </div>
+      </aside>
+
+    </div><!-- /.builder -->
+  </div>
+</section>
+
+<!-- ===== MOBILE STICKY BAR ================================================ -->
+<div class="builder-bar" id="builder-bar">
+  <div class="bb-total">
+    <small>Estimated Total</small>
+    <b id="bar-total">Calculating…</b>
+  </div>
+  <button class="btn btn-primary btn-sm" id="bar-review-btn">Review Build</button>
+</div>
+
+<!-- ===== REVIEW MODAL ===================================================== -->
+<div class="modal" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h4 id="modal-title">Review Your Build</h4>
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <!-- Spec summary inserted by builder.js -->
+      <div class="modal-spec-inner" id="modal-spec-inner"></div>
+      <!-- Action buttons inserted by builder.js -->
+      <div id="modal-actions" style="display:grid;gap:.6rem;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER =========================================================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-mark">BUCKENHAM<b>4X4</b></span>
+        <p class="mt-1">Premium 4x4 customisation, suspension and overland builds.
+          Award-winning fitment centre on the KZN North Coast.</p>
+        <div class="award-badge mt-1">
+          <span class="star">&#9733;</span>
+          <span><b>Best of Ballito 2024</b>Best 4x4 Accessories &amp; Fitment Centre</span>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="services.html">Services</a>
+        <a href="builder.html">Build Your 79</a>
+        <a href="gallery.html">Builds</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>Imbonini Business Park,<br>Pentagon Court, Unit 11<br>
+           Cnr Barbet St &amp; Hawk Rd<br>Shakas Head, Ballito, 4430</p>
+        <p class="mt-1"><b class="text-sand">Mon–Fri</b> 07:00–17:30<br>
+           <b class="text-sand">Sat</b> 07:30–14:30 &middot; <b class="text-sand">Sun</b> Closed</p>
+      </div>
+      <div>
+        <h4>Get in Touch</h4>
+        <a href="tel:+27320610510">+27 32 061 0510</a>
+        <a href="tel:+27828643653">+27 82 864 3653</a>
+        <a href="mailto:joshua@buckenhamcustoms.co.za">joshua@buckenhamcustoms.co.za</a>
+        <a href="https://wa.me/27828643653" target="_blank" rel="noopener">WhatsApp Us</a>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/buckenham_4x4/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/buckenham4x4/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://www.tiktok.com/@buckenham4x4" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Buckenham 4x4. All rights reserved.</span>
+      <span>Ballito &middot; KwaZulu-Natal &middot; South Africa</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ========================================================== -->
+<script src="js/main.js"></script>
+<script src="data/builder.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/builder.js"></script>
+
+</body>
+</html>

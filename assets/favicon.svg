@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f0f"/>
+      <stop offset="100%" style="stop-color:#1f1f1f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark background square -->
+  <rect width="64" height="64" rx="8" fill="url(#bg)"/>
+
+  <!-- Amber accent line top -->
+  <rect x="0" y="0" width="64" height="3" rx="1.5" fill="#d8a534"/>
+
+  <!-- Bold stylised "B" letterform -->
+  <!-- Vertical stem -->
+  <rect x="14" y="12" width="8" height="40" rx="2" fill="#d8a534"/>
+
+  <!-- Top bowl -->
+  <path d="M22 12 L36 12 Q44 12 44 20 Q44 28 36 28 L22 28 Z" fill="#d8a534"/>
+  <path d="M24 15 L34 15 Q40 15 40 20 Q40 25 34 25 L24 25 Z" fill="#1a1a1a"/>
+
+  <!-- Bottom bowl (slightly wider) -->
+  <path d="M22 28 L38 28 Q48 28 48 38 Q48 48 38 48 L22 48 Z" fill="#d8a534"/>
+  <path d="M24 31 L36 31 Q44 31 44 38 Q44 45 36 45 L24 45 Z" fill="#1a1a1a"/>
+</svg>

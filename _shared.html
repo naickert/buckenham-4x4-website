@@ -1,0 +1,112 @@
+<!-- ===========================================================================
+     BUCKENHAM 4X4 — SHARED COMPONENTS REFERENCE  (not a page; do not deploy)
+     Every page MUST use this exact <head>, header and footer markup so the
+     site is consistent. Change the `active` class and <title> per page.
+     =========================================================================== -->
+
+<!-- ===== CANONICAL <head> (place inside every page) ======================= -->
+<!-- Replace TITLE and DESCRIPTION per page. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAGE TITLE | Buckenham 4x4 — Ballito</title>
+<meta name="description" content="PAGE DESCRIPTION">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+
+<!-- ===== CANONICAL HEADER ================================================= -->
+<!-- Set class="active" on the <a> for the current page. -->
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="Buckenham 4x4 home">
+      <span class="brand-mark">BUCKENHAM<b>4X4</b>
+        <small>BALLITO &middot; KZN</small>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="primary-nav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="builder.html">Build Your 79</a>
+      <a href="gallery.html">Builds</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <span class="nav-cta"><a href="builder.html" class="btn btn-primary btn-sm">Start a Build</a></span>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== CANONICAL FOOTER ================================================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-mark">BUCKENHAM<b>4X4</b></span>
+        <p class="mt-1">Premium 4x4 customisation, suspension and overland builds.
+          Award-winning fitment centre on the KZN North Coast.</p>
+        <div class="award-badge mt-1">
+          <span class="star">&#9733;</span>
+          <span><b>Best of Ballito 2024</b>Best 4x4 Accessories &amp; Fitment Centre</span>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="services.html">Services</a>
+        <a href="builder.html">Build Your 79</a>
+        <a href="gallery.html">Builds</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>Imbonini Business Park,<br>Pentagon Court, Unit 11<br>
+           Cnr Barbet St &amp; Hawk Rd<br>Shakas Head, Ballito, 4430</p>
+        <p class="mt-1"><b class="text-sand">Mon–Fri</b> 07:00–17:30<br>
+           <b class="text-sand">Sat</b> 07:30–14:30 &middot; <b class="text-sand">Sun</b> Closed</p>
+      </div>
+      <div>
+        <h4>Get in Touch</h4>
+        <a href="tel:+27320610510">+27 32 061 0510</a>
+        <a href="tel:+27828643653">+27 82 864 3653</a>
+        <a href="mailto:joshua@buckenhamcustoms.co.za">joshua@buckenhamcustoms.co.za</a>
+        <a href="https://wa.me/27828643653" target="_blank" rel="noopener">WhatsApp Us</a>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/buckenham_4x4/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/buckenham4x4/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://www.tiktok.com/@buckenham4x4" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Buckenham 4x4. All rights reserved.</span>
+      <span>Ballito &middot; KwaZulu-Natal &middot; South Africa</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Place before </body> on every page: -->
+<script src="js/main.js"></script>
+
+<!-- ===========================================================================
+     ASSET MANIFEST — use these EXACT paths. The imagery agent guarantees each
+     file exists. Use loading="lazy" on all <img> except the home hero.
+     ---------------------------------------------------------------------------
+     assets/favicon.svg               Site favicon
+     assets/hero-home.jpg             Home hero background (1920x1080)
+     assets/hero-builder.jpg          Builder page hero background (1920x800)
+     assets/cta-bg.jpg                CTA banner background (1920x700)
+     assets/featured-build.jpg        Home featured build (1600x1100)
+     assets/about-workshop.jpg        About: workshop interior (1600x1100)
+     assets/about-founders.jpg        About: founders / team (1600x1100)
+     assets/service-overland.jpg      Service: Overlanding (1200x900)
+     assets/service-comfort.jpg       Service: Comfort & Convenience
+     assets/service-protection.jpg    Service: Vehicle Protection
+     assets/service-electrical.jpg    Service: Electrical
+     assets/service-wheel.jpg         Service: Tyre & Wheel
+     assets/service-performance.jpg   Service: Performance
+     assets/builds/build-1.jpg ... build-9.jpg   Gallery portfolio (1200x900)
+     =========================================================================== -->
